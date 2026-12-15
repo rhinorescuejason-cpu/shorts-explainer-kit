@@ -1,0 +1,30 @@
+{
+  "name": "shorts-explainer-kit",
+  "version": "0.1.0",
+  "description": "Zero-dependency 9:16 (1080x1920) vertical explainer video scene templates in pure HTML/CSS/Canvas with built-in YouTube Shorts, TikTok & Instagram Reels safe-zone locks — ready for HyperFrames, Playwright, Claude Code & Codex.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "shorts",
+    "explainer-video",
+    "vertical-video",
+    "hyperframes",
+    "remotion",
+    "html-to-video",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "safe-zone"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rhinorescuejason-cpu/shorts-explainer-kit.git"
+  },
+  "homepage": "https://shortscutai.com/open-source"
+}

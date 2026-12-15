@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>04 · 4-Step Pipeline Reveal (1080×1920 Safe-Zone Scene)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #0f1117; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; }
+  .safe { position: absolute; top: 269px; bottom: 460px; left: 48px; right: 184px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  h1 { font-size: 64px; font-weight: 700; letter-spacing: -0.035em; margin-bottom: 10px; }
+  .step { display: flex; gap: 24px; align-items: center; background: #181b24; border: 1px solid #282c3a; border-radius: 24px; padding: 28px 32px; opacity: 0; transform: translateY(20px); transition: all 0.55s ease; }
+  .step.show { opacity: 1; transform: translateY(0); }
+  .num { width: 58px; height: 58px; border-radius: 50%; background: #0071e3; color: #fff; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .txt strong { display: block; font-size: 30px; margin-bottom: 4px; }
+  .txt span { font-size: 25px; color: #a1a1aa; }
+</style>
+</head>
+<body>
+  <main class="safe">
+    <h1>4-Step Local Video QC</h1>
+    <div class="step"><div class="num">1</div><div class="txt"><strong>Inspect Streams</strong><span>Verify 1080×1920 yuv420p &amp; A/V sync</span></div></div>
+    <div class="step"><div class="num">2</div><div class="txt"><strong>Master -14 LUFS</strong><span>Two-pass linear loudnorm (-n safe)</span></div></div>
+    <div class="step"><div class="num">3</div><div class="txt"><strong>Cut Dead Air</strong><span>Catch &gt;0.35s silences &amp; black frames</span></div></div>
+    <div class="step"><div class="num">4</div><div class="txt"><strong>Check 9:16 Safe Zone</strong><span>Clear TikTok, Shorts &amp; Reels UI</span></div></div>
+  </main>
+  <script>
+    document.querySelectorAll('.step').forEach((s, i) => setTimeout(() => s.classList.add('show'), 250 + i * 320));
+  </script>
+</body>
+</html>

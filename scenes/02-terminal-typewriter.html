@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>02 · macOS Terminal Typewriter (1080×1920 Safe-Zone Scene)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #090b10; color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; }
+  .safe { position: absolute; top: 269px; bottom: 460px; left: 48px; right: 184px; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+  h1 { font-size: 66px; font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
+  .term { background: #14161d; border: 1px solid #2b2f3d; border-radius: 28px; overflow: hidden; box-shadow: 0 32px 70px rgba(0,0,0,0.45); }
+  .term-bar { display: flex; gap: 14px; padding: 22px 28px; background: #1e212b; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; }
+  .term-body { padding: 34px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 27px; line-height: 1.65; color: #e4e4e7; white-space: pre-wrap; min-height: 440px; }
+  .accent { color: #4ade80; }
+</style>
+</head>
+<body>
+  <main class="safe">
+    <h1>One command.<br/>Zero watermarks.</h1>
+    <div class="term">
+      <div class="term-bar">
+        <span class="dot" style="background:#ff5f56"></span>
+        <span class="dot" style="background:#ffbd2e"></span>
+        <span class="dot" style="background:#27c93f"></span>
+      </div>
+      <div class="term-body" id="out"></div>
+    </div>
+  </main>
+  <script>
+    const text = `$ astra-video-guard probe podcast_40m.mp4\n\nUnchunked: 400,000 tok (2x CLIFF)\nChunked:   100,000 tok ($8/1M tier)\n\n✓ Savings: ~$4.44 per video\n✓ Master untouched (-n no-clobber)`;
+    let i = 0; const el = document.getElementById('out');
+    const timer = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(timer); }, 28);
+  </script>
+</body>
+</html>

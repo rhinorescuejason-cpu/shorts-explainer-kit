@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shorts Explainer Kit — 9:16 Safe-Zone Scene Gallery</title>
+<style>
+  :root { --bg: #f5f5f7; --surface: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea; --accent: #0071e3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif; min-height: 100vh; padding: 32px 20px; }
+  .wrap { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 360px 1fr; gap: 32px; align-items: start; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  h1 { font-size: 24px; letter-spacing: -0.025em; margin-bottom: 8px; }
+  .sub { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+  .list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  button.scene-btn { text-align: left; border: 1px solid var(--line); background: #fff; color: var(--text); border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 500; cursor: pointer; transition: border-color .15s, background .15s; }
+  button.scene-btn:hover { border-color: #c7c7cc; }
+  button.scene-btn.active { border-color: var(--accent); background: #f0f7ff; color: #0051a8; font-weight: 600; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ctrl { border: 1px solid var(--line); background: #f5f5f7; color: var(--text); border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .ctrl.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .meta-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .stage-wrap { display: flex; justify-content: center; }
+  .phone { position: relative; width: 360px; height: 640px; border-radius: 34px; overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(0,0,0,0.16); border: 8px solid #1d1d1f; }
+  .phone iframe { width: 1080px; height: 1920px; border: 0; transform: scale(0.3185); transform-origin: 0 0; display: block; background: #fff; }
+  .guide { position: absolute; inset: 0; pointer-events: none; display: none; }
+  .guide.on { display: block; }
+  .guide .zone { position: absolute; top: 85.7px; bottom: 146.5px; left: 15.3px; right: 58.6px; border: 2px dashed #ff3b30; background: rgba(255,59,48,0.06); }
+  .guide .label { position: absolute; top: 8px; left: 8px; background: rgba(255,59,48,0.92); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="panel">
+      <h1>Shorts Explainer Kit</h1>
+      <p class="sub">6 zero-dependency 1080×1920 HTML/CSS/JS animated explainer scenes locked to strict YouTube Shorts, TikTok &amp; Reels safe zones.</p>
+      <div class="list" id="sceneList">
+        <button class="scene-btn active" data-src="scenes/01-price-cliff-chart.html">01 · Animated Price Cliff Chart</button>
+        <button class="scene-btn" data-src="scenes/02-terminal-typewriter.html">02 · Terminal Typewriter Demo</button>
+        <button class="scene-btn" data-src="scenes/03-verdict-split-card.html">03 · Two-Option Verdict Split Card</button>
+        <button class="scene-btn" data-src="scenes/04-pipeline-steps-reveal.html">04 · 4-Step Pipeline Reveal</button>
+        <button class="scene-btn" data-src="scenes/05-bar-race-benchmark.html">05 · Animated Bar Race Benchmark</button>
+        <button class="scene-btn" data-src="scenes/06-dual-speaker-quote.html">06 · Dual-Speaker Podcast Quote</button>
+      </div>
+      <div class="controls">
+        <button class="ctrl primary" id="replayBtn">Replay Animation</button>
+        <button class="ctrl" id="guideBtn">Toggle Safe-Zone Guide</button>
+      </div>
+      <div class="meta-box">
+        <strong>Canvas:</strong> 1080×1920 (9:16)<br/>
+        <strong>Safe Zone Lock:</strong> top 269px · bottom 460px · left 48px · right 184px<br/>
+        <strong>Record with:</strong> Playwright, HyperFrames, or Chrome headless + FFmpeg
+      </div>
+    </aside>
+    <section class="stage-wrap">
+      <div class="phone">
+        <iframe id="previewFrame" src="scenes/01-price-cliff-chart.html" title="9:16 Scene Preview"></iframe>
+        <div class="guide" id="guideOverlay">
+          <div class="zone"><span class="label">Safe Zone (848×1191)</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const frame = document.getElementById('previewFrame');
+    const buttons = document.querySelectorAll('.scene-btn');
+    let current = 'scenes/01-price-cliff-chart.html';
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        current = btn.dataset.src;
+        frame.src = current;
+      });
+    });
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      frame.src = current + '?t=' + Date.now();
+    });
+    document.getElementById('guideBtn').addEventListener('click', () => {
+      document.getElementById('guideOverlay').classList.toggle('on');
+    });
+  </script>
+</body>
+</html>
