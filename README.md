@@ -1,6 +1,12 @@
 # Shorts Explainer Kit (`shorts-explainer-kit`)
 
+[![CI](https://github.com/rhinorescuejason-cpu/shorts-explainer-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/rhinorescuejason-cpu/shorts-explainer-kit/actions/workflows/ci.yml)
+[![Live 9:16 Demo](https://img.shields.io/badge/Live_Demo-Interactive_9:16_Gallery-0071e3)](https://rhinorescuejason-cpu.github.io/shorts-explainer-kit/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 ![Shorts Explainer Kit Preview](assets/demo-preview.svg)
+
+> **[▶ Try All 6 Animated 9:16 Scenes Live in Your Browser (Interactive Safe-Zone Gallery)](https://rhinorescuejason-cpu.github.io/shorts-explainer-kit/)** — switch scenes, replay animations, and toggle the red dashed YouTube Shorts / TikTok / Reels safe-zone guide with zero install.
 
 > **Zero-dependency `1080×1920` (9:16) HTML/CSS/JS animated explainer video scenes** with strict **YouTube Shorts, TikTok & Instagram Reels safe-zone locks** — built for **HyperFrames**, **Playwright**, **Claude Code**, **Codex**, and **Cursor**.
 
