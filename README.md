@@ -1,6 +1,7 @@
 # Shorts Explainer Kit (`shorts-explainer-kit`)
 
 [![CI](https://github.com/rhinorescuejason-cpu/shorts-explainer-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/rhinorescuejason-cpu/shorts-explainer-kit/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/rhinorescuejason-cpu/shorts-explainer-kit?style=social)](https://github.com/rhinorescuejason-cpu/shorts-explainer-kit/stargazers)
 [![Live 9:16 Demo](https://img.shields.io/badge/Live_Demo-Interactive_9:16_Gallery-0071e3)](https://rhinorescuejason-cpu.github.io/shorts-explainer-kit/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -75,6 +76,10 @@ ffmpeg -n -i raw_capture.webm -c:v libx264 -pix_fmt yuv420p -r 30 -movflags +fas
 - **[`astra-video-guard`](https://github.com/rhinorescuejason-cpu/astra-video-guard)** — GPT-6.3 Astra 272K token & 512MB upload guard + A/V sync auditor MCP/CLI (Glama A)
 - **[`ai-video-agent-skills`](https://github.com/rhinorescuejason-cpu/ai-video-agent-skills)** — 29 free MIT `SKILL.md` video & audio workflows
 - **Free Online Safe-Zone Checker + PNG Export:** [shortscutai.com/calculators/shorts-safe-zone-checker](https://shortscutai.com/calculators/shorts-safe-zone-checker)
+
+## Support
+
+If `shorts-explainer-kit` saved you production time, please consider giving it a ⭐ on [GitHub](https://github.com/rhinorescuejason-cpu/shorts-explainer-kit) — it helps others discover the project!
 
 ## License
 
